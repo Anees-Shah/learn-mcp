@@ -1,0 +1,36 @@
+{
+	"name": "learn-mcp-step-04",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "cf dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"typecheck": "cf workers types && tsc",
+		"test": "vitest",
+		"auth:generate": "npx auth@1.7.31 generate --config scripts/auth.cli.ts --yes --output migrations/0001_auth.sql",
+		"db:local": "cf d1 migrations apply 3f8ebb13-f8e8-4398-bc26-96d6be18facc --local",
+		"db:remote": "cf d1 migrations apply 3f8ebb13-f8e8-4398-bc26-96d6be18facc"
+	},
+	"dependencies": {
+		"@better-auth/cimd": "1.7.31",
+		"@better-auth/mcp": "1.7.31",
+		"@better-auth/oauth-provider": "1.7.31",
+		"@modelcontextprotocol/server": "2.4.0",
+		"agents": "0.37.1",
+		"better-auth": "1.7.31",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.2.0",
+		"@cloudflare/vitest-plugin": "1.13.0",
+		"@types/node": "24.19.5",
+		"cf": "1.2.0",
+		"typescript": "7.1.2",
+		"vite": "8.4.4",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": ">=24.22.1"
+	}
+}
