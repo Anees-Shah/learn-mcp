@@ -2,16 +2,15 @@
 
 Only you can do these, because they need your accounts, your approval or your own words.
 
-## Done
+## Live servers
 
-- [x] Fork connected: [Anees-Shah/learn-mcp](https://github.com/Anees-Shah/learn-mcp), using your existing Git setup
-- [x] Cloudflare account for the bootcamp, signed in on this PC
-- [x] Step 01 live at `https://learn-mcp-step-01.anees-mcp-apps.workers.dev/mcp`
+| Step | Address to add in Claude and ChatGPT | Ask this, then take the screenshots |
+| --- | --- | --- |
+| 01 | `https://learn-mcp-step-01.anees-mcp-apps.workers.dev/mcp` | Greet Ali |
+| 02 | `https://learn-mcp-step-02.anees-mcp-apps.workers.dev/mcp` | Save a note to call Karim Traders tomorrow, then show my notes |
+| 03 | `https://learn-mcp-step-03.anees-mcp-apps.workers.dev/mcp` | Attach a note, and run the "Summarize my notes" prompt |
 
-## Now
-
-- [ ] Connect Step 01 in Claude and ChatGPT, ask each to greet Ali, and save `claude.png` and `chatgpt.png` in `step-01-hello-world`.
-- [ ] Approve publishing Step 02.
+Save each pair as `claude.png` and `chatgpt.png` in that step's folder. Use made-up notes only, because these three servers have no sign-in.
 
 ## Accounts, and when you need them
 
