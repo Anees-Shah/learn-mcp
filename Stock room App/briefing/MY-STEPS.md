@@ -9,8 +9,9 @@ Only you can do these, because they need your accounts, your approval or your ow
 | 01 | `https://learn-mcp-step-01.anees-mcp-apps.workers.dev/mcp` | Greet Ali |
 | 02 | `https://learn-mcp-step-02.anees-mcp-apps.workers.dev/mcp` | Save a note to call Karim Traders tomorrow, then show my notes |
 | 03 | `https://learn-mcp-step-03.anees-mcp-apps.workers.dev/mcp` | Attach a note, and run the "Summarize my notes" prompt |
+| 04 | `https://learn-mcp-step-04.anees-mcp-apps.workers.dev/mcp` | Create a made-up account, then save a note and ask who is in my company |
 
-Save each pair as `claude.png` and `chatgpt.png` in that step's folder. Use made-up notes only, because these three servers have no sign-in.
+Save each pair as `claude.png` and `chatgpt.png` in that step's folder. Use made-up notes only, because steps 01 to 03 have no sign-in.
 
 ## Accounts, and when you need them
 
