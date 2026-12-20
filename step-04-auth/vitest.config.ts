@@ -9,7 +9,7 @@ export default defineConfig(async () => ({
 			miniflare: {
 				bindings: {
 					BETTER_AUTH_URL: "http://localhost:5173",
-					BETTER_AUTH_SECRET: "a-test-secret-used-only-in-these-tests",
+					BETTER_AUTH_SECRET: "t".repeat(32),
 					TEST_MIGRATIONS: await readD1Migrations("./migrations"),
 				},
 			},

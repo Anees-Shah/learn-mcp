@@ -7,7 +7,7 @@ export const auth = createAuth(
 	{
 		DB: undefined as unknown as D1Database,
 		BETTER_AUTH_URL: "http://localhost:5173",
-		BETTER_AUTH_SECRET: "only-for-generating-the-tables-0000",
+		BETTER_AUTH_SECRET: "x".repeat(32), // Not a real secret: nothing is signed here.
 	},
 	new DatabaseSync(":memory:"),
 );
