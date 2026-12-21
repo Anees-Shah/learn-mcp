@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars and fill it in. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+# The connection string of your Neon dev branch, with connection pooling off.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
