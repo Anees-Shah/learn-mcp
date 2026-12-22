@@ -11,6 +11,7 @@ Only you can do these, because they need your accounts, your approval or your ow
 | 03 | `https://learn-mcp-step-03.anees-mcp-apps.workers.dev/mcp` | Attach a note, and run the "Summarize my notes" prompt |
 | 04 | `https://learn-mcp-step-04.anees-mcp-apps.workers.dev/mcp` | Create a made-up account, then save a note and ask who is in my company |
 | 05 | `https://learn-mcp-step-05.anees-mcp-apps.workers.dev/mcp` | Create a made-up account, tell Claude, then ask for top products and why the old sheet shows two cities |
+| 06 | `https://learn-mcp-step-06.anees-mcp-apps.workers.dev/mcp` | Create a made-up account, tell Claude, then page through orders and create one |
 
 Save each pair as `claude.png` and `chatgpt.png` in that step's folder. Use made-up notes only, because steps 01 to 03 have no sign-in.
 

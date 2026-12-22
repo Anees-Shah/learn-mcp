@@ -24,9 +24,27 @@ if (forHyperdrive && !config.includes(NO_ID)) {
 }
 
 const password = randomBytes(32).toString("hex");
-const client = new pg.Client({ connectionString: owner.replace("sslmode=require", "sslmode=verify-full") });
-client.on("error", (error) => console.error("Database connection error:", error.message));
-await client.connect();
+
+/** Connects to Neon, trying again if the network drops for a moment. */
+async function connect(url: string): Promise<pg.Client> {
+	for (let attempt = 1; ; attempt++) {
+		const client = new pg.Client({
+			connectionString: url.replace("sslmode=require", "sslmode=verify-full"),
+			connectionTimeoutMillis: 10_000,
+		});
+		client.on("error", (error) => console.error("Database connection error:", error.message));
+		try {
+			await client.connect();
+			return client;
+		} catch (error) {
+			if (attempt === 4) throw error;
+			console.log("Could not reach Neon. Trying again...");
+			await new Promise((done) => setTimeout(done, 3000));
+		}
+	}
+}
+
+const client = await connect(owner);
 try {
 	// ALTER ROLE can't take parameters. The password is hex, so it can't break out of the quotes.
 	await client.query(`ALTER ROLE stockroom_connector PASSWORD '${password}'`);

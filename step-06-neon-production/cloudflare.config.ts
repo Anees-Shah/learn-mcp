@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => ({
 			// The way to Neon's step-06 branch, as the limited stockroom_connector role. The database
 			// password is stored in Hyperdrive, so the Worker never holds a connection string.
 			// Query caching is off: the cache can't see which company a query is for.
-			HYPERDRIVE: bindings.hyperdrive({ id: "00000000000000000000000000000000" }),
+			HYPERDRIVE: bindings.hyperdrive({ id: "004a3c741bc2455abe4873567e73670e" }),
 		},
 	},
 }));
