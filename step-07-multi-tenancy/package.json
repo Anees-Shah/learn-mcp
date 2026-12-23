@@ -1,0 +1,46 @@
+{
+	"name": "learn-mcp-step-07",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "node --env-file=.env.connector node_modules/cf/bin/cf dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"typecheck": "cf workers types && tsc",
+		"test": "vitest",
+		"auth:generate": "npx auth@1.7.31 generate --config scripts/auth.cli.ts --yes --output migrations/0001_auth.sql",
+		"db:local": "cf d1 migrations apply 8014eabf-6c41-43cb-8dfc-52eb579e27c6 --local",
+		"db:remote": "cf d1 migrations apply 8014eabf-6c41-43cb-8dfc-52eb579e27c6",
+		"neon:generate": "node scripts/generate-sales.ts",
+		"neon:migrate:dev": "node --env-file=.env.dev scripts/migrate.ts",
+		"neon:migrate": "node --env-file=.env.step07 scripts/migrate.ts",
+		"neon:seed": "node --env-file=.env.step07 scripts/seed-companies.ts",
+		"connector:dev": "node --env-file=.env.dev scripts/connector.ts",
+		"hyperdrive:create": "node --env-file=.env.step07 scripts/connector.ts --hyperdrive",
+		"person:confirm": "node scripts/confirm-email.ts",
+		"company:enterprise": "node --env-file=.env.step07 scripts/make-enterprise.ts"
+	},
+	"dependencies": {
+		"@better-auth/cimd": "1.7.31",
+		"@better-auth/mcp": "1.7.31",
+		"@better-auth/oauth-provider": "1.7.31",
+		"@modelcontextprotocol/server": "2.4.0",
+		"agents": "0.37.1",
+		"better-auth": "1.7.31",
+		"pg": "8.23.1",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.2.0",
+		"@cloudflare/vitest-plugin": "1.13.0",
+		"@types/node": "24.19.5",
+		"@types/pg": "8.23.1",
+		"cf": "1.2.0",
+		"typescript": "7.1.2",
+		"vite": "8.4.4",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": ">=24.22.1"
+	}
+}
