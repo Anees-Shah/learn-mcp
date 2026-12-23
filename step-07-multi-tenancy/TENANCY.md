@@ -51,7 +51,7 @@ The separation of passwords works one way. The shared role can't connect to the 
 
 ## Proof
 
-`npm test` runs everything against a real Neon branch, with a company on the shared tier and one on a dedicated database. Results on 2026-12-23: **all 108 tests passed**.
+`npm test` runs everything against a real Neon branch, with a company on the shared tier and one on a dedicated database. Results on 2026-12-23: **all 109 tests passed**.
 
 | Attack | Result | Test |
 | --- | --- | --- |
