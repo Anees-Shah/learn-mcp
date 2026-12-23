@@ -118,6 +118,7 @@ async function consentPage(
 	request: Request,
 	auth: Auth,
 	user: { email: string },
+	companies: Company[],
 	company: Company | undefined,
 	query: URLSearchParams,
 ): Promise<Response> {
@@ -128,12 +129,14 @@ async function consentPage(
 	const proof = clientId.startsWith("https://")
 		? `<p>Its published address is <code>${escapeHtml(new URL(clientId).host)}</code>.</p>`
 		: "<p>This app registered itself, so we can't confirm who made it.</p>";
+	// The last page before the app gets access, so a wrong company must be easy to put right here.
+	const another = companies.length > 1 ? ` <a href="/choose-company?${escapeHtml(query.toString())}">Choose a different company</a>` : "";
 	return page(
 		"Allow this app?",
 		`<p>An app that calls itself <strong>${escapeHtml(client.client_name ?? "an unnamed app")}</strong> wants to use Stockroom for you.</p>
 		${proof}
 		<p>You will be sent to <code>${escapeHtml(redirect.host || redirect.href)}</code>. Allow this only if you were just connecting that app.</p>
-		<p>Company: <strong>${escapeHtml(company?.name ?? "none")}</strong></p>
+		<p>Company: <strong>${escapeHtml(company?.name ?? "none")}</strong>${another}</p>
 		<p>It will be able to:</p>
 		<ul>${scopes.map((scope) => `<li>${escapeHtml(SCOPE_TEXT[scope] ?? scope)}</li>`).join("")}</ul>
 		<form method="post" action="/consent">${hidden("oauth_query", query.toString())}
@@ -249,7 +252,7 @@ export async function handlePage(request: Request, auth: Auth, settings: AuthSet
 
 	if (!form) {
 		const company = companies.find((one) => one.id === session.session.activeOrganizationId);
-		return consentPage(request, auth, session.user, company, query);
+		return consentPage(request, auth, session.user, companies, company, query);
 	}
 	const answer = await callAuth(auth, settings, request, "/oauth2/consent", {
 		accept: form.get("answer") === "allow",

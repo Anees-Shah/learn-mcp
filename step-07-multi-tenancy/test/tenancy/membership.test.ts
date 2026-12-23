@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { currentRole } from "../../src/companies.ts";
 import {
+	BASE,
 	Browser,
 	type Connection,
 	ENTERPRISE,
@@ -65,6 +66,33 @@ describe("moving between companies", () => {
 		expect(html).not.toContain("checked");
 		const oauth_query = chooser.search.slice(1);
 		expect((await ali.browser.submit("/choose-company", { oauth_query })).status).toBe(400);
+	});
+
+	it("lets a signed-in person who approved one company pick the other, even from the last page", async () => {
+		await addMember(sara.orgId, ali.person.userId, "member");
+		const clientId = ali.clientId; // The app Ali already approved for the first company.
+		const { path } = await startAuthorize(clientId);
+		const chooser = locationOf(await ali.browser.open(path));
+		const pick = async (query: string, company: string) =>
+			locationOf(await ali.browser.submit("/choose-company", { oauth_query: query, company }));
+		const read = async (at: URL) => (await ali.browser.open(at.pathname + at.search)).text();
+
+		const saras = await pick(chooser.search.slice(1), sara.orgId);
+		expect(saras.pathname).toBe("/consent");
+		let html = await read(saras);
+		expect(html).toContain("Company: <strong>Sara&#39;s company</strong>");
+
+		// Change it from the last page, using the link shown there, and then change it back.
+		const link = () => new URL((/href="(\/choose-company[^"]*)"/.exec(html)?.[1] ?? "").replaceAll("&amp;", "&"), BASE);
+		await env.DB.prepare('DELETE FROM "oauthConsent"').run(); // So that each choice asks for approval.
+		html = await read(await pick(link().search.slice(1), ali.orgId));
+		expect(html).toContain("Company: <strong>Ali&#39;s company</strong>");
+		const final = await pick(link().search.slice(1), sara.orgId);
+		expect(await read(final)).toContain("Company: <strong>Sara&#39;s company</strong>");
+		const allowed = await ali.browser.submit("/consent", { oauth_query: final.search.slice(1), answer: "allow" });
+		expect(locationOf(allowed).searchParams.get("code")).toBeTruthy();
+		const saved = await env.DB.prepare('SELECT "referenceId" AS company FROM "oauthConsent"').all();
+		expect(saved.results).toEqual([{ company: sara.orgId }]);
 	});
 
 	it("won't connect a person to a company they don't belong to", async () => {
