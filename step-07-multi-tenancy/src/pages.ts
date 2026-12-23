@@ -99,10 +99,11 @@ async function signIn(request: Request, auth: Auth, settings: AuthSettings, form
 }
 
 function chooseCompanyPage(companies: Company[], query: string, error?: string): Response {
+	// Nothing is ticked to start with, so nobody ends up in the wrong company by pressing Continue.
 	const choices = companies
 		.map(
-			(company, i) =>
-				`<label><input type="radio" name="company" value="${escapeHtml(company.id)}"${i === 0 ? " checked" : ""}> ${escapeHtml(company.name)} (${company.role})</label>`,
+			(company) =>
+				`<label><input type="radio" name="company" value="${escapeHtml(company.id)}" required> ${escapeHtml(company.name)} (${company.role})</label>`,
 		)
 		.join("");
 	return page(

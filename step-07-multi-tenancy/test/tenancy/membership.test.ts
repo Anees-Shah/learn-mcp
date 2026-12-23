@@ -13,6 +13,8 @@ import {
 	locationOf,
 	makeEnterprise,
 	mcpRequest,
+	registerApp,
+	startAuthorize,
 } from "../helpers.ts";
 
 // People joining, leaving and changing roles, with Ali's company on the shared tier and Sara's
@@ -51,6 +53,18 @@ describe("moving between companies", () => {
 		]);
 		// An admin at home is still only a member here.
 		expect((await callTool(inSaras.token, "list_company_members")).result.isError).toBe(true);
+	});
+
+	it("never picks a company for a person in two", async () => {
+		await addMember(sara.orgId, ali.person.userId, "member");
+		const { path } = await startAuthorize(await registerApp());
+		const chooser = locationOf(await ali.browser.open(path));
+		expect(chooser.pathname).toBe("/choose-company");
+		const html = await (await ali.browser.open(chooser.pathname + chooser.search)).text();
+		expect(html.match(/type="radio"[^>]* required>/g)).toHaveLength(2);
+		expect(html).not.toContain("checked");
+		const oauth_query = chooser.search.slice(1);
+		expect((await ali.browser.submit("/choose-company", { oauth_query })).status).toBe(400);
 	});
 
 	it("won't connect a person to a company they don't belong to", async () => {
