@@ -1,0 +1,29 @@
+{
+	"policies": [
+		{ "company": "standard", "question": "How much can I knock off the price for a customer without checking with my boss?", "expect": { "document": "Discounts", "line": 3 } },
+		{ "company": "standard", "question": "A shop wants to send back sealed boxes a week after we delivered them. Is that OK?", "expect": { "document": "Returns", "line": 3 } },
+		{ "company": "standard", "question": "Some bottles arrived broken. What does the shopkeeper have to do?", "expect": { "document": "Returns", "line": 4 } },
+		{ "company": "standard", "question": "How long do our regular buyers get before they must pay?", "expect": { "document": "Credit terms", "line": 3 } },
+		{ "company": "standard", "question": "Can I take something off the price of ghee?", "expect": { "document": "Discounts", "line": 6 } },
+		{ "company": "standard", "question": "How many days of paternity leave do staff get?", "expect": "abstain" },
+		{ "company": "strict", "question": "What is the biggest price cut I can offer on my own?", "expect": { "document": "Discounts", "line": 3 } },
+		{ "company": "strict", "question": "Can a customer get their money back if they change their mind?", "expect": { "document": "Returns", "line": 3 } },
+		{ "company": "strict", "question": "Who pays the lorry when stock is swapped?", "expect": { "document": "Returns", "line": 6 } },
+		{ "company": "strict", "question": "Do brand new shops have to pay up front?", "expect": { "document": "Credit terms", "line": 4 } },
+		{ "company": "strict", "question": "Is a cheque all right as payment?", "expect": { "document": "Credit terms", "line": 6 } },
+		{ "company": "strict", "question": "What is the wifi password for the warehouse?", "expect": "abstain" }
+	],
+	"products": [
+		{ "need": "something to clean dirty dishes", "expect": "Dishwash Bar x12" },
+		{ "need": "flour for making flatbread", "expect": "Chakki Atta 10kg" },
+		{ "need": "drinks for a children's birthday", "expect": "Mango Juice 1L x12" },
+		{ "need": "rice for a wedding feast", "expect": "Sella Rice 10kg" },
+		{ "need": "a birthday card", "expect": "abstain" },
+		{ "need": "a laptop for the office", "expect": "abstain" }
+	],
+	"names": ["Dishwash Bar x12", "Mineral Water 1.5L x6", "Basmati Rice 5kg"],
+	"baseline": {
+		"real": { "policiesFound": 10, "policiesAbstained": 2, "productsFound": 4, "productsAbstained": 2 },
+		"test": { "policiesFound": 7, "policiesAbstained": 2, "productsFound": 3, "productsAbstained": 2 }
+	}
+}
