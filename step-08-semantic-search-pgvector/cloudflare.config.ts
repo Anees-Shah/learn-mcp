@@ -22,9 +22,9 @@ export default defineConfig(({ mode }) => ({
 			// The way to Neon's step-08 branch, as the limited stockroom_connector role. The database
 			// password is stored in Hyperdrive, so the Worker never holds a connection string.
 			// Query caching is off: the cache can't see which company a query is for.
-			HYPERDRIVE: bindings.hyperdrive({ id: "00000000000000000000000000000000" }),
+			HYPERDRIVE: bindings.hyperdrive({ id: "e06fca419f4b405ab262175488c779c8" }),
 			// One enterprise company's own database, with its own role and password.
-			HYPERDRIVE_ENTERPRISE_1: bindings.hyperdrive({ id: "00000000000000000000000000000001" }),
+			HYPERDRIVE_ENTERPRISE_1: bindings.hyperdrive({ id: "7e4ffab2b0a34320b8066426f05ff48e" }),
 			// A cache of each company's settings. Neon has the real ones.
 			SETTINGS: bindings.kv(),
 			// Runs the embedding model. EMBEDDER is "test" only in the tests, which need no network.

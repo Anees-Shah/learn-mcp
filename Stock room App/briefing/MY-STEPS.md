@@ -13,7 +13,7 @@ Only you can do these, because they need your accounts, your approval or your ow
 | 05 | `https://learn-mcp-step-05.anees-mcp-apps.workers.dev/mcp` | Create a made-up account, tell Claude, then ask for top products and why the old sheet shows two cities |
 | 06 | `https://learn-mcp-step-06.anees-mcp-apps.workers.dev/mcp` | Create a made-up account, tell Claude, then page through orders and create one |
 | 07 | `https://learn-mcp-step-07.anees-mcp-apps.workers.dev/mcp` | Create two made-up accounts, tell Claude, then follow the two-company prompts |
-| 08 | `https://learn-mcp-step-08.anees-mcp-apps.workers.dev/mcp` (not online yet) | Create the two made-up accounts, tell Claude, then ask a policy question and one the policies do not cover |
+| 08 | `https://learn-mcp-step-08.anees-mcp-apps.workers.dev/mcp` | Create the two made-up accounts, tell Claude, then ask a policy question and one the policies do not cover |
 
 Save each pair as `claude.png` and `chatgpt.png` in that step's folder. Use made-up notes only, because steps 01 to 03 have no sign-in.
 
