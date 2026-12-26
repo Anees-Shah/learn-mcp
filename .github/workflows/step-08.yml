@@ -32,8 +32,14 @@ jobs:
           cache: npm
           cache-dependency-path: step-08-semantic-search-pgvector/package-lock.json
       - run: npm ci
-      # Not a secret: this database exists only while the job runs.
-      - run: echo "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres" > .env.dev
+      # Neon's owner isn't a superuser, so neither is this one: a superuser would hide missing
+      # rights. The passwords aren't secret, because this database exists only while the job runs.
+      - name: Make a database owner like Neon's
+        run: |
+          psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE neondb_owner LOGIN PASSWORD 'postgres' CREATEDB CREATEROLE BYPASSRLS" \
+            -c "CREATE DATABASE neondb OWNER neondb_owner"
+          echo "DATABASE_URL=postgresql://neondb_owner:postgres@localhost:5432/neondb" > .env.dev
       - run: npm run typecheck
       - run: npm test -- --run
       - run: npm run eval:retrieval -- --test
