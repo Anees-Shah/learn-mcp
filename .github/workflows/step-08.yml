@@ -36,6 +36,8 @@ jobs:
       # rights. The passwords aren't secret, because this database exists only while the job runs.
       - name: Make a database owner like Neon's
         run: |
+          # Neon lets a database's owner turn on pgvector. "trusted" does the same here.
+          docker exec ${{ job.services.postgres.id }} sh -c 'echo "trusted = true" >> "$(pg_config --sharedir)/extension/vector.control"'
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 \
             -c "CREATE ROLE neondb_owner LOGIN PASSWORD 'postgres' CREATEDB CREATEROLE BYPASSRLS" \
             -c "CREATE DATABASE neondb OWNER neondb_owner"
